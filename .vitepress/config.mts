@@ -33,6 +33,7 @@ export default defineConfig({
           { text: "Authentication", link: "/packages/auth/" },
           { text: "API", link: "/packages/api/" },
           { text: "Pesa (Payments)", link: "/packages/pesa/" },
+          { text: "Notifications", link: "/packages/notifications/" },
           { text: "Broadcasting", link: "/packages/broadcasting/" },
           { text: "Artificial Intelligence(AI)", link: "/packages/ai/" },
           { text: "PDF", link: "/packages/pdf/" },
@@ -225,6 +226,28 @@ export default defineConfig({
           text: 'Real-Time & Networking',
           collapsed: false,
           items: [
+            {
+              text: 'jengo/notifications', link: '/packages/notifications/', collapsed: true, items: [
+                { text: 'Installation', link: '/packages/notifications/installation' },
+                { text: 'Configuration', link: '/packages/notifications/configuration' },
+                { text: 'Quick Start', link: '/packages/notifications/quick-start' },
+                {
+                  text: 'Delivery Channels', collapsed: false, items: [
+                    { text: 'Mail (HTML & Outlook VML)', link: '/packages/notifications/channels/mail' },
+                    { text: 'Database (In-App Alerts)', link: '/packages/notifications/channels/database' },
+                    { text: 'SMS (SMSGate, AT, Twilio)', link: '/packages/notifications/channels/sms' },
+                    { text: 'Push (WebPush & FCM)', link: '/packages/notifications/channels/push' },
+                    { text: 'Slack (Block Kit)', link: '/packages/notifications/channels/slack' },
+                    { text: 'Outbound Webhooks (HMAC)', link: '/packages/notifications/channels/webhooks' },
+                    { text: 'Broadcasting (SSE & WS)', link: '/packages/notifications/channels/broadcast' },
+                  ]
+                },
+                { text: 'Notifiable Entities & Routing', link: '/packages/notifications/notifiables' },
+                { text: 'Asynchronous Queues', link: '/packages/notifications/queues' },
+                { text: 'Spark CLI Commands', link: '/packages/notifications/cli' },
+                { text: 'Testing with Notification::fake()', link: '/packages/notifications/testing' }
+              ]
+            },
             {
               text: 'jengo/pesa', link: '/packages/pesa/', collapsed: true, items: [
                 { text: 'Installation', link: '/packages/pesa/installation' },

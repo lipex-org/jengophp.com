@@ -37,4 +37,6 @@ features:
     details: Dual-driver (Dompdf & Chromium) document generator with pre-built invoice templates, schema reports, and interactive browser preview.
   - title: Real-Time Broadcasting
     details: Event-driven publish-subscribe engine with zero-daemon Server-Sent Events (SSE) and local WebSocket daemon.
+  - title: Multi-Channel Notifications
+    details: Deliver across Email, In-App Database, SMS (SMSGate, Africa's Talking, Twilio), WebPush/FCM, Slack, and secure Webhooks.
 ---
