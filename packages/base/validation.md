@@ -319,7 +319,130 @@ Events::on('jengo.form.failed', static function (FormFailedResponseHolder $holde
 
 ---
 
-## 9. Manual Validation (Without Attribute)
+## 9. Step-Based & Incremental Validation
+
+Complex workflows (such as multi-step registration wizards, checkout pipelines, or modular controller endpoints) often share a single `FormHandler` class, but need to validate only a subset of fields at different points in time.
+
+Jengo supports **Step Validation** via the `Jengo\Base\Validation\Step` class and the `$options` argument on both `#[Validate]` and `$form->validate()`.
+
+### Defining Steps in a Form Handler
+
+You can define step methods on your `FormHandler` that return a `Step` instance:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Forms\Users;
+
+use Jengo\Base\Validation\FormHandler;
+use Jengo\Base\Validation\Step;
+
+class RegistrationWizardForm extends FormHandler
+{
+    protected array $rules = [
+        'account.email'    => 'required|valid_email|is_unique[users.email]',
+        'account.password' => 'required|min_length[8]',
+        'profile.name'     => 'required|min_length[3]',
+        'profile.bio'      => 'permit_empty|max_length[500]',
+        'billing.card'     => 'required|numeric',
+    ];
+
+    /**
+     * Step 1: Account credentials only.
+     */
+    public function stepAccount(): Step
+    {
+        return Step::only(['account']);
+    }
+
+    /**
+     * Step 2: Profile details only.
+     */
+    public function stepProfile(): Step
+    {
+        return Step::only(['profile']);
+    }
+
+    /**
+     * Step 3: Complete registration excluding billing.
+     */
+    public function skipBilling(): Step
+    {
+        return Step::except(['billing']);
+    }
+}
+```
+
+### Automatic Dot-Notation Matching
+
+`Step::only()` and `Step::except()` understand **dot notation**:
+- Passing `'account'` will match both exact `'account'` and all nested rules under it: `'account.email'`, `'account.password'`, etc.
+- Passing `'account.email'` targets only that specific child field.
+- In `ValidatedData`, nested keys can be queried directly: `$data->any('account.email')`.
+
+### Using Steps with `#[Validate]`
+
+You can instruct `#[Validate]` to execute a specific step before the controller method runs:
+
+```php
+#[Validate(RegistrationWizardForm::class, options: ['step' => 'stepAccount'])]
+public function postAccount()
+{
+    $account = form()->validated()->any('account');
+    // Proceed to next step...
+}
+```
+
+### Performing Steps Imperatively Inside Controllers
+
+You can exempt certain fields from pre-dispatch validation and validate them dynamically inside your controller method using `form()` or `$form->validate()`:
+
+```php
+#[Validate(RegistrationWizardForm::class, options: ['step' => 'stepAccount'])]
+public function processRegistration()
+{
+    $form = form(RegistrationWizardForm::class);
+
+    // Validate step 2 conditionally
+    if ($this->request->getPost('has_profile')) {
+        if (!$form->validate(['step' => 'stepProfile'])) {
+            return $form->fail(); // Shorthand for $form->redirectOrJson($form->getErrors(), $request)
+        }
+    }
+
+    // By default, ValidatedData accumulates across multiple validate() calls
+    $data = $form->validated();
+    $email = $data->any('account.email');
+    $name  = $data->any('profile.name');
+}
+```
+
+### Inline `only` and `except` Options
+
+You can also pass `only` or `except` directly in the options array without needing a dedicated step method:
+
+```php
+// Validate only email and name
+$form->validate(['only' => ['email', 'name']]);
+
+// Validate everything except password
+$form->validate(['except' => ['password']]);
+```
+
+### Options Reference
+
+| Option | Type | Description |
+| :--- | :--- | :--- |
+| `step` | `string \| Step` | Method name on the form handler returning `Step`, or a direct `Step` instance. |
+| `only` | `array<string>` | List of fields or dot-notation prefixes to validate exclusively. |
+| `except` | `array<string>` | List of fields or dot-notation prefixes to exclude from validation. |
+| `fresh` | `bool` | When set to `true`, resets previously accumulated `ValidatedData` instead of merging. Defaults to `false`. |
+
+---
+
+## 10. Manual Validation (Without Attribute)
 
 If you need to run validation imperatively inside a service, queue job, or custom controller flow:
 
@@ -327,8 +450,7 @@ If you need to run validation imperatively inside a service, queue job, or custo
 $form = new StoreUserForm();
 
 if (!$form->validate()) {
-    $errors = $form->getErrors();
-    return $form->redirectOrJson($errors, service('request'));
+    return $form->fail();
 }
 
 $validated = $form->validated();
