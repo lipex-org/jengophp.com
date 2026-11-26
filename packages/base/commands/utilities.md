@@ -76,7 +76,26 @@ Generates:
 
 ---
 
-## 6. Vite Configuration Diagnostics (`jengo:vite`)
+## 6. Project & Environment Sync (`jengo:sync`)
+
+Repairs and reconstructs the `.jengo` directory structure, ensuring consistency across development machines and CI/CD environments:
+
+```bash
+php spark jengo:sync
+```
+
+What it does:
+- Ensures the 4-tier directory layout exists (`.jengo/config/`, `.jengo/cache/`, `.jengo/ai/`, `.jengo/generated/`).
+- Fixes `.jengo/.gitignore` so only ephemeral cache is ignored (`cache/`), allowing configuration metadata (`config/installers.php`, `config/vite.json`, etc.) to be tracked in Git.
+- Detects installed Jengo packages from `composer.json` and `vendor/` to rebuild `.jengo/config/installers.php`.
+- Rescans and synchronizes all active Vite entrypoints into `.jengo/config/vite.json`.
+
+Options:
+- `--force`: Force complete regeneration and rewrite of tracking and entrypoint files.
+
+---
+
+## 7. Vite Configuration Diagnostics (`jengo:vite`)
 
 Inspects and verifies your frontend Vite integration:
 

@@ -32,7 +32,7 @@ The master command `jengo:make`:
 | **`jengo:modules`** | [Modular Discovery & Patch](./modules.md) | Module scanning, caching, and CI4 autoloader patch. |
 | **`jengo:setup`** | [Setup Hub](./setup.md) | Progressive installation hub for frontend, auth, and database stacks. |
 | **Diagnostics** | [Health, Audit & Logs](./diagnostics.md) | `jengo:health`, `jengo:audit`, and real-time log streaming (`jengo:tail log`). |
-| **Utilities** | [Utilities & Performance](./utilities.md) | Cache optimization (`jengo:optimize`), cache purge (`jengo:clear cache`), REPL (`jengo:tinker`), Sqids (`jengo:sqids`), AI rules sync (`jengo:ai`), and Vite (`jengo:vite`). |
+| **Utilities** | [Utilities & Performance](./utilities.md) | Cache optimization (`jengo:optimize`), cache purge (`jengo:clear cache`), project sync (`jengo:sync`), REPL (`jengo:tinker`), Sqids (`jengo:sqids`), AI rules sync (`jengo:ai`), and Vite (`jengo:vite`). |
 
 ---
 
