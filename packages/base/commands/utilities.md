@@ -32,10 +32,13 @@ Options:
 
 ## 3. Interactive REPL (`jengo:tinker`)
 
-Launches an interactive PsySH shell with the CodeIgniter 4 application and Jengo container fully booted:
+Launches an interactive PsySH shell with the CodeIgniter 4 application, Jengo modules, and `$app` / `$db` variables preloaded:
 
 ```bash
 php spark jengo:tinker
+
+# Watch extra directories and auto-preload App & Module classes
+php spark jengo:tinker --watch=app/Helpers,packages/core --preload
 ```
 
 Inside tinker:
@@ -44,6 +47,38 @@ Inside tinker:
 >>> echo $user->username;
 >>> container(MyService::class)->execute();
 ```
+
+### Hot Reload, History & Configuration
+- **File Watching**: Tinker automatically watches `app/`, `src/`, and `modules/` for `.php` file changes. When a modified file is detected, Tinker performs a warm restart (`pcntl_exec`) so updated class definitions are loaded into memory while **preserving your serializable session variables**, reconstructing existing objects against the new class definitions, and auto-executing the pending command.
+- **Syntax-Error Guard**: Runs `php -l` on modified files before restarting; if a syntax error is found, the reload is aborted so your session stays alive.
+- **Persistent History**: Command history is saved to `.jengo/cache/tinker_history` across reloads and sessions.
+- **Project Config**: You can configure default watch paths and auto-preloading in `.jengo/config/tinker.php`:
+  ```php
+  <?php
+
+  return [
+      'watch'   => ['packages/core', 'app/Helpers'],
+      'preload' => true,
+  ];
+  ```
+
+### Built-in Tinker Commands
+
+| Command | Description |
+| :--- | :--- |
+| `preload [target]` | Auto-import `Models`, `Entities`, `Services`, `Controllers`, and `Libraries` from `App` and discovered modules. Filter by group (`preload models`), `preload modules`, or module name (`preload Blog`). |
+| `modules` | List all discovered Jengo modules and their paths. |
+| `reload` | Manually trigger a hot-reload while keeping session variables. |
+| `fresh` | Clear all user-defined variables and restart a clean session. |
+| `tables` | List all tables in the current database connection. |
+| `schema <table>` | Display columns, types, nullability, keys, and defaults for a table. |
+| `sql on \| off` | Toggle live SQL query logging in the REPL. |
+| `routes [filter]` | List registered routes (optionally filtered by URI or handler). |
+| `cfg <Name>` | Dump a CodeIgniter config class (e.g., `cfg App`, `cfg Filters`). |
+| `env` | Show `ENVIRONMENT`, PHP/CI versions, base URL, and DB info. |
+| `vars` | List all variables currently in scope and their types. |
+| `clear` | Clear the terminal screen. |
+| `commands` | Show the built-in command reference table. |
 
 ---
 
