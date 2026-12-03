@@ -39,6 +39,15 @@ $nextPage = query(UserFileSchema::class)
     ->get();
 ```
 
+### Cursor pagination response metadata
+
+When a request uses a cursor (`after(<cursor>)`), the pagination metadata reflects the cursor-based position:
+
+- `pagination->page` is the offset page that contains the data returned for the cursor request (derived from the cursor position and the limit). For example, with 10 rows and `limit(5)`, a request using the cursor of the first page (which returned ids 1-5) returns ids 6-10 and reports `page = 2`.
+- `pagination->hasMore` is `true` only when more rows exist after the returned data.
+- `pagination->nextCursor` is set only when there are more rows after the returned data; it is the cursor of the last returned row.
+- The links are cursor-based: they use the `after` query param instead of the `page` param. When there is a next cursor, the links contain a `Next` link whose URL carries the next cursor via `after=<cursor>`.
+
 ## 3. Pagination Clamping
 
 Prevent empty screens when users request out-of-range pages (e.g. after deleting records or following a stale URL).
