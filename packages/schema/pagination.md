@@ -48,7 +48,62 @@ When a request uses a cursor (`after(<cursor>)`), the pagination metadata reflec
 - `pagination->nextCursor` is set only when there are more rows after the returned data; it is the cursor of the last returned row.
 - The links are cursor-based: they use the `after` query param instead of the `page` param. When there is a next cursor, the links contain a `Next` link whose URL carries the next cursor via `after=<cursor>`.
 
-## 3. Pagination Clamping
+## 3. Fluent Pagination Mode Selection
+
+The `FluentQueryAPI` provides three ways to select pagination mode, useful for building infinite scroll interfaces or controlling pagination behavior from the first request:
+
+### `asCursor()`
+
+Switches to cursor pagination mode. When used without an explicit `after()` cursor, defaults to a start-from-beginning cursor (`eyJ2IjoxMCwiayI6MTB9` → `{"v":0,"k":0}`).
+
+```php
+// Cursor pagination from the first request
+$result = query(UserSchema::class)
+    ->asCursor()
+    ->sort('created_at', 'DESC')
+    ->limit(10)
+    ->get();
+```
+
+### `asOffset()`
+
+Switches to offset pagination mode (the default, backward-compatible behavior).
+
+```php
+// Offset pagination (default behavior unchanged)
+$result = query(UserSchema::class)
+    ->asOffset()
+    ->paginate(page: 1, limit: 15)
+    ->get();
+```
+
+### `paginationMode(string $mode)`
+
+Explicitly sets the pagination mode. Accepts `'cursor'` or `'offset'`.
+
+```php
+// Explicit cursor mode
+$result = query(UserSchema::class)
+    ->paginationMode('cursor')
+    ->after($cursor)
+    ->limit(10)
+    ->get();
+```
+
+### Using with `paginate()`
+
+The `paginate()` method also accepts a 4th `$mode` parameter:
+
+```php
+// Using paginate with cursor mode
+$result = query(UserSchema::class)
+    ->paginate(page: 1, limit: 15, mode: 'cursor')
+    ->get();
+```
+
+---
+
+## 4. Pagination Clamping
 
 Prevent empty screens when users request out-of-range pages (e.g. after deleting records or following a stale URL).
 

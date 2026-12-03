@@ -21,6 +21,54 @@ $totalCount = $result->count;      // Total returned rows
 $pagination = $result->pagination; // Pagination metadata
 ```
 
+## Fluent Pagination Mode Selection
+
+The Fluent Query API provides three methods to select pagination mode, useful for controlling pagination behavior from the query setup:
+
+### Using `asCursor()`
+
+```php
+// Cursor pagination from the first request (defaults to start cursor)
+$result = query(UserSchema::class)
+    ->asCursor()
+    ->sort('created_at', 'DESC')
+    ->limit(10)
+    ->get();
+```
+
+### Using `asOffset()`
+
+```php
+// Offset pagination (default, backward-compatible behavior)
+$result = query(UserSchema::class)
+    ->asOffset()
+    ->paginate(page: 1, limit: 15)
+    ->get();
+```
+
+### Using `paginationMode()`
+
+```php
+// Explicitly set cursor mode
+$result = query(UserSchema::class)
+    ->paginationMode('cursor')
+    ->after($cursor)
+    ->limit(10)
+    ->get();
+```
+
+### Using `paginate()` with mode parameter
+
+```php
+// paginate() accepts a 4th $mode parameter
+$result = query(UserSchema::class)
+    ->paginate(page: 1, limit: 15, mode: 'cursor')
+    ->get();
+```
+
+All three approaches are backward-compatible: the default mode is `'offset'` unless explicitly changed.
+```
+
 ## Single Record Retrieval
 
 ```php
