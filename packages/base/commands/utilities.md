@@ -39,6 +39,12 @@ php spark jengo:tinker
 
 # Watch extra directories and auto-preload App & Module classes
 php spark jengo:tinker --watch=app/Helpers,packages/core --preload
+
+# Restore the last cached session on startup
+php spark jengo:tinker --resume
+
+# Restore a named session
+php spark jengo:tinker --resume=before-refactor
 ```
 
 Inside tinker:
@@ -52,6 +58,7 @@ Inside tinker:
 - **File Watching**: Tinker automatically watches `app/`, `src/`, and `modules/` for `.php` file changes. When a modified file is detected, Tinker performs a warm restart (`pcntl_exec`) so updated class definitions are loaded into memory while **preserving your serializable session variables**, reconstructing existing objects against the new class definitions, and auto-executing the pending command.
 - **Syntax-Error Guard**: Runs `php -l` on modified files before restarting; if a syntax error is found, the reload is aborted so your session stays alive.
 - **Persistent History**: Command history is saved to `.jengo/cache/tinker_history` across reloads and sessions.
+- **Safe Exit**: Leave the REPL with `exit` (or `quit` / `q`), which caches the current session before closing. `Ctrl+C` and `Ctrl+D` are intercepted at the prompt so the shell is never terminated abruptly; terminal state and session cleanup always run.
 - **Project Config**: You can configure default watch paths and auto-preloading in `.jengo/config/tinker.php`:
   ```php
   <?php
@@ -78,6 +85,7 @@ Inside tinker:
 | `env` | Show `ENVIRONMENT`, PHP/CI versions, base URL, and DB info. |
 | `vars` | List all variables currently in scope and their types. |
 | `clear` | Clear the terminal screen. |
+| `exit` (or `quit`, `q`) | Cache the current session and leave the REPL. |
 | `commands` | Show the built-in command reference table. |
 
 ---
