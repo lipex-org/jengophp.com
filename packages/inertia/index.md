@@ -2,6 +2,8 @@
 
 `jengo/inertia` is the official CodeIgniter 4 adapter for [Inertia.js](https://inertiajs.com/).
 
+> New project? The [React](../../guide/starter-kits/react), [Vue](../../guide/starter-kits/vue), and [Svelte](../../guide/starter-kits/svelte) starter kit pages create a working SPA with one command.
+
 Inertia allows you to create fully client-side rendered, single-page apps (SPAs) without much of the complexity that comes with modern SPAs. It does this by leveraging existing server-side routing and controllers.
 
 ---

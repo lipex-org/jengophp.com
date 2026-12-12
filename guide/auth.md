@@ -4,18 +4,20 @@ Jengo's "Gatekeeper" (`jengo/auth`) provides a unified, enterprise-ready authent
 
 ## Installation
 
-The easiest way to get the Gatekeeper is to use the `--auth` flag during project creation:
+The easiest way to get the Gatekeeper is to use the `--auth` flag during project creation. The starter kit pages show the exact command for each front end:
 
 ```bash
-jengo new my-app --auth
+jengo new my-app --kit=react --auth=jengo
 ```
 
-If you already have a Jengo project and want to add authentication later, you can run:
+If you already have a Jengo project and want to add authentication later, run the setup hub, then migrate:
 
 ```bash
-php spark jengo:auth setup
+php spark jengo:setup auth
 php spark migrate
 ```
+
+See [Starter Kits](./starter-kits/) for the four kits and their auth options.
 
 ## Smart Architecture & Response Modifiers
 

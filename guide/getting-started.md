@@ -2,51 +2,76 @@
 
 Welcome to Jengo, the premium ecosystem for rapid CodeIgniter 4 development.
 
-Jengo is designed to provide a modern, "Breeze-like" experience for CI4, coming out of the box with everything you need to build robust, modern web applications.
+You can create a complete application with one command. This page shows the short path. The [Starter Kits](./starter-kits/) section shows each kit in detail.
 
-## Prerequisites
-
-Before installing Jengo, ensure your local environment meets the following requirements:
-- **PHP 8.2** or higher
-- **Composer** (Globally installed)
-- **Node.js & npm/pnpm/yarn** (For frontend assets)
-
-## Installation
-
-The best way to start a new Jengo project is by using the official Jengo Installer. Install it globally via Composer:
+## 1. Install the installer
 
 ```bash
 composer global require jengo/installer
 ```
 
-> **Note:** Make sure your global Composer `bin` directory is in your system's `PATH`.
+Make sure your global Composer `bin` directory is in your `PATH`.
 
-## Creating Your First App
+## 2. Create an app
 
-Once the installer is available, you can bootstrap a new application simply by running:
+Pick a kit and run one command:
 
 ```bash
-jengo new my-app
+# Default: PHP views + Tailwind + Vite
+jengo new my-app --kit=default
+
+# React 19 + Inertia
+jengo new my-app --kit=react --auth=jengo
+
+# Vue 3 + Inertia
+jengo new my-app --kit=vue --auth=jengo
+
+# Svelte 5 + Inertia
+jengo new my-app --kit=svelte --auth=jengo
 ```
 
-The interactive installer will guide you through the process, asking for your preferred starter kit, package manager, and whether you'd like to include Authentication and API suites.
+The installer creates the application, installs the PHP and Node packages, configures SQLite, and makes a first Git commit.
 
-## Starting the Development Server
+Not sure which kit to pick? Read [Which kit should I use?](./starter-kits/#which-kit-should-i-use).
 
-Jengo heavily utilizes **Vite** for blazing-fast frontend development. 
-
-Navigate to your new project and start the PHP server:
+## 3. Start the app
 
 ```bash
 cd my-app
-php spark serve
+jengo dev
 ```
 
-In a separate terminal, start the Vite development server to enable Hot Module Replacement (HMR):
+This starts the PHP server, the Vite server, the queue listener, and the broadcast listener in one terminal. Open `http://localhost:8080`.
+
+You can also start the servers one at a time:
 
 ```bash
+php spark serve
 npm run dev
 ```
 
-You can now access your application in the browser!
+## 4. Add what you need
 
+Inside the app, add packages at any time:
+
+```bash
+php spark jengo:install api
+php spark jengo:install schema
+php spark jengo:install auth
+php spark migrate
+```
+
+Read [The Installer](./installer) for the full list of installers and flags.
+
+## Requirements
+
+- PHP 8.2 or higher
+- Composer
+- Node.js with npm, pnpm, yarn, or bun
+
+## Where to go next
+
+- [Starter Kits](./starter-kits/): compare the four kits and see their file trees.
+- [Authentication](./auth): login, registration, 2FA, and roles.
+- [The Installer](./installer): interactive mode, flags, and standalone installers.
+- [Database and Schemas](./database): define tables and query them.

@@ -2,6 +2,8 @@
 
 `jengo/auth` is a unified authentication and authorization engine for **CodeIgniter 4** and the **Jengo Framework**, powered by **Vima**.
 
+> New project? The [starter kit pages](../../guide/starter-kits/) show how to add auth with one command for React, Vue, Svelte, or PHP views.
+
 ---
 
 ## What's Inside
