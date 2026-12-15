@@ -1,12 +1,14 @@
 # The Client Side
 
-When using the Jengo Installer (`jengo new my-app --kit=react`), your client-side architecture is automatically set up in `resources/js/`.
+When using the Jengo Installer (`jengo new my-app --kit=react`), your client-side architecture is automatically set up in `resources/js/inertia/`.
 
 ## Directory Structure
 
-- `resources/js/Pages/`: Contains your Inertia page components.
-- `resources/js/Layouts/`: Contains reusable layouts (e.g., `AppLayout`, `GuestLayout`).
-- `resources/js/app.entrypoint.(tsx|js)`: The main Vite entrypoint that boots the Inertia application.
+- `resources/js/inertia/pages/`: Contains your Inertia page components. The folder and file names are lowercase.
+- `resources/js/inertia/layouts/`: Contains reusable layouts (e.g., `app-layout`, `guest-layout`).
+- `resources/js/inertia/inertia.entrypoint.(tsx|ts)`: The main Vite entrypoint that boots the Inertia application.
+
+See the [React](../../guide/starter-kits/react), [Vue](../../guide/starter-kits/vue), and [Svelte](../../guide/starter-kits/svelte) starter kit pages for the full file trees.
 
 ## Accessing Shared Data in React (Example)
 

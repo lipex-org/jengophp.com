@@ -42,6 +42,8 @@ This repository hosts the official documentation site for the Jengo ecosystem, b
 
 ## Quick Start
 
+New here? Start with [Starter Kits](./guide/starter-kits/). Each kit creates a full app with one command.
+
 Create a new Jengo CodeIgniter 4 application using Composer:
 
 ```bash

@@ -2,11 +2,24 @@
 
 The Jengo Installer (`jengo new`) is a powerful, interactive CLI tool designed to scaffold your entire application in seconds.
 
+## Starter Kits
+
+A starter kit is the fastest way to start. Pick one kit and run one command. Each kit page shows the command, the file tree, and the next steps:
+
+| Kit | Command | Front end |
+| :--- | :--- | :--- |
+| [Default](./starter-kits/default) | `jengo new my-app --kit=default` | PHP views + Tailwind + Vite |
+| [React 19](./starter-kits/react) | `jengo new my-app --kit=react` | React with Inertia.js |
+| [Vue 3](./starter-kits/vue) | `jengo new my-app --kit=vue` | Vue with Inertia.js |
+| [Svelte 5](./starter-kits/svelte) | `jengo new my-app --kit=svelte` | Svelte with Inertia.js |
+
+Read [Starter Kits](./starter-kits/) to compare the four kits.
+
 ## Interactive Mode
 
 By default, running `jengo new <app-name>` triggers an interactive wizard. The wizard will ask you to select:
 
-1. **Starter Kit**: Choose between Default Blueprint (Blade-like PHP Views + Tailwind + Vite) or modern SPAs (React 19, Vue 3, Svelte 5 via Inertia.js).
+1. **Starter Kit**: Choose between Default Blueprint (Blade-like PHP Views + Tailwind + Vite) or modern SPAs (React 19, Vue 3, Svelte 5 via Inertia.js). See [Starter Kits](./starter-kits/).
 2. **Package Manager**: Select `npm`, `pnpm`, `yarn`, or `bun`.
 3. **Authentication Provider**: Choose between:
    - `Jengo Auth`: Unified authentication and Vima RBAC/ABAC authorization (`jengo/auth`)
@@ -72,6 +85,8 @@ jengo new api-service --api --schema --no-auth --db=sqlite
 | `--dev` | Link local Jengo packages via Composer path repositories | `false` |
 | `--dev-path=<path>` | Custom path to local packages root | Auto-detected |
 
+> **Kit flag:** `--kit=<name>` belongs to `jengo new`. Inside an existing app, `php spark jengo:install inertia` uses `--framework=<name>` instead, and `php spark jengo:install auth` uses `--kit=<name>` to select the front-end stubs.
+
 ## Current Directory Installation
 
 If you've already created an empty directory and want to scaffold Jengo inside it, you can pass `.` as the application name:
@@ -113,8 +128,16 @@ php spark jengo:install db
 php spark jengo:install vite
 
 # Configure TypeScript support
-php spark jengo:install ts
+php spark jengo:install typescript
 
 # Configure Maizzle email compilation
 php spark jengo:install maizzle
+
+# Add Inertia with a front end, then the matching auth pages
+php spark jengo:install inertia --framework=react --auth=jengo
+php spark jengo:install auth --kit=react
+php spark migrate
 ```
+
+> The installer id is `typescript`, not `ts`. The order matters: `inertia` needs `vite` and the TypeScript setup first.
+
