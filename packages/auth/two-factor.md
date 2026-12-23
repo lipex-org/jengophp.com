@@ -21,16 +21,18 @@
 Configure available drivers and default preferences in `app/Config/Auth.php`:
 
 ```php
-public array $twoFactor = [
-    'enabled' => true,
-    'drivers' => [
-        'passkey'       => \Jengo\Auth\TwoFactor\Drivers\PasskeyDriver::class,
-        'totp'          => \Jengo\Auth\TwoFactor\Drivers\TotpDriver::class,
-        'email_otp'     => \Jengo\Auth\TwoFactor\Drivers\EmailOtpDriver::class,
-        'recovery_code' => \Jengo\Auth\TwoFactor\Drivers\RecoveryCodeDriver::class,
-        'password'      => \Jengo\Auth\TwoFactor\Drivers\PasswordDriver::class,
+public array $features = [
+    'two_factor' => [
+        'enabled' => true,
+        'drivers' => [
+            'passkey'       => \Jengo\Auth\TwoFactor\Drivers\PasskeyDriver::class,
+            'totp'          => \Jengo\Auth\TwoFactor\Drivers\TotpDriver::class,
+            'email_otp'     => \Jengo\Auth\TwoFactor\Drivers\EmailOtpDriver::class,
+            'recovery_code' => \Jengo\Auth\TwoFactor\Drivers\RecoveryCodeDriver::class,
+            'password'      => \Jengo\Auth\TwoFactor\Drivers\PasswordDriver::class,
+        ],
+        'default' => 'passkey',
     ],
-    'default' => 'passkey',
 ];
 ```
 

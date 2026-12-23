@@ -17,8 +17,13 @@ if (auth()->guard('jwt')->check()) {
 You can set your custom guard as default in `app/Config/Auth.php`:
 
 ```php
-public string $defaultGuard = 'jwt';
+public array $guards = [
+    'default' => 'jwt',
+    'jwt'     => \App\Authentication\Guards\JwtGuard::class,
+];
 ```
+
+The old `public string $defaultGuard = 'jwt';` property is deprecated. Use `guards['default']` for new configs.
 
 ---
 
@@ -63,12 +68,16 @@ use Jengo\Auth\Config\Auth as BaseAuth;
 
 class Auth extends BaseAuth
 {
-    /**
-     * Personal Access Token prefix (e.g., 'acumen_pat_', 'acumen/pat/', 'myapp_token_').
-     */
-    public string $tokenPrefix = 'acumen_pat_';
+    public array $features = [
+        'tokens' => [
+            'enabled' => true,
+            'prefix'  => 'acumen_pat_',
+        ],
+    ];
 }
 ```
+
+The old `public string $tokenPrefix = 'acumen_pat_';` property is deprecated. Use `features['tokens']['prefix']` for new configs.
 
 You can also pass an optional prefix override directly when issuing tokens programmatically:
 

@@ -28,7 +28,7 @@ If you are using the default PHP kit, standard responsive Tailwind-styled views 
 
 ### 2. Inertia SPA Kits (Vue, React, Svelte)
 When installed alongside an Inertia starter kit, Jengo Auth:
-1. Configures `Config/Auth.php` with `viewRenderer = 'inertia'` and publishes component stubs (`auth/login`, `auth/register`, `auth/two_factor_settings`, `auth/set_password`, etc.) to `resources/js/inertia/pages/auth/`.
+1. Configures `Config/Auth.php` with `modifiers.universal.renderer = 'inertia'` and publishes component stubs (`auth/login`, `auth/register`, `auth/two_factor_settings`, `auth/set_password`, etc.) to `resources/js/inertia/pages/auth/`.
 2. Serves seamless, page-refresh-free authentication across Vue, React, and Svelte frontend frameworks.
 
 ### 3. Core Features Included Out of the Box

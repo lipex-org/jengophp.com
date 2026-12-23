@@ -141,3 +141,31 @@ php spark migrate
 
 > The installer id is `typescript`, not `ts`. The order matters: `inertia` needs `vite` and the TypeScript setup first.
 
+## Package Manager Flags
+
+Send extra flags to a package manager during scaffolding. Managers: `composer`, `npm`, `pnpm`, `yarn`, `bun`.
+
+```bash
+# Composer: skip the platform check for PHP (for example with PHP 8.6 and packages limited to PHP 8.5)
+jengo new my-app --pkg:composer:ignore-platform-req=php
+
+# Node manager
+jengo new my-app --pm=pnpm --pkg:pnpm:shamefully-hoist
+
+# One step only. List step IDs first with --dry-run
+jengo new my-app --dry-run
+jengo new my-app --@base:pkg:composer:ignore-platform-req=php
+```
+
+- `--pkg:<manager>:<flag>[=<value>]` applies to every step that uses the manager.
+- `--@<step>:pkg:<manager>:<flag>[=<value>]` applies to one step. It replaces a general flag with the same name.
+- Values go after `=`. Repeat the option to send the same flag with more than one value.
+- Direct flags win over `JENGO_COMPOSER_FLAGS` and `JENGO_PM_FLAGS`. The variables are used per manager when no direct flag is given.
+- `--dry-run` prints the steps, their IDs and the exact commands. It creates no files and runs no command.
+
+Inside an existing project, the `spark` commands accept the same direct form. Put the flags after the other arguments:
+
+```bash
+php spark jengo:install vite --pm=pnpm --pkg:pnpm:shamefully-hoist
+php spark jengo:install pest --pkg:composer:ignore-platform-req=php
+```
