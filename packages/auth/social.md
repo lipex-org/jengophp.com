@@ -28,30 +28,27 @@ use Jengo\Auth\Config\Auth as BaseAuth;
 class Auth extends BaseAuth
 {
     /**
-     * Feature toggles.
+     * Feature switches.
      */
-    public bool $allowSocial = true;
-
-    /**
-     * Social / OAuth2 Providers configuration.
-     */
-    public array $social = [
-        'enabled'                  => true,
-        'auto_link_verified_email' => true,
-        'providers' => [
-            'google' => [
-                'enabled'       => true,
-                'driver'        => \Jengo\Auth\Social\Providers\GoogleProvider::class,
-                'client_id'     => '', // Injected via .env: auth.social.providers.google.client_id
-                'client_secret' => '', // Injected via .env: auth.social.providers.google.client_secret
-                'scopes'        => ['openid', 'profile', 'email'],
-            ],
-            'github' => [
-                'enabled'       => true,
-                'driver'        => \Jengo\Auth\Social\Providers\GitHubProvider::class,
-                'client_id'     => '', // Injected via .env: auth.social.providers.github.client_id
-                'client_secret' => '', // Injected via .env: auth.social.providers.github.client_secret
-                'scopes'        => ['user:email', 'read:user'],
+    public array $features = [
+        'social' => [
+            'enabled'                  => true,
+            'auto_link_verified_email' => true,
+            'providers' => [
+                'google' => [
+                    'enabled'       => true,
+                    'driver'        => \Jengo\Auth\Social\Providers\GoogleProvider::class,
+                    'client_id'     => '', // Injected via .env: auth.features.social.providers.google.client_id
+                    'client_secret' => '', // Injected via .env: auth.features.social.providers.google.client_secret
+                    'scopes'        => ['openid', 'profile', 'email'],
+                ],
+                'github' => [
+                    'enabled'       => true,
+                    'driver'        => \Jengo\Auth\Social\Providers\GitHubProvider::class,
+                    'client_id'     => '', // Injected via .env: auth.features.social.providers.github.client_id
+                    'client_secret' => '', // Injected via .env: auth.features.social.providers.github.client_secret
+                    'scopes'        => ['user:email', 'read:user'],
+                ],
             ],
         ],
     ];
@@ -64,14 +61,14 @@ Add your OAuth provider credentials to your project's `.env` file:
 
 ```dotenv
 # Google OAuth
-auth.social.providers.google.enabled = true
-auth.social.providers.google.client_id = "your-google-client-id.apps.googleusercontent.com"
-auth.social.providers.google.client_secret = "GOCSPX-your-google-client-secret"
+auth.features.social.providers.google.enabled = true
+auth.features.social.providers.google.client_id = "your-google-client-id.apps.googleusercontent.com"
+auth.features.social.providers.google.client_secret = "GOCSPX-your-google-client-secret"
 
 # GitHub OAuth
-auth.social.providers.github.enabled = true
-auth.social.providers.github.client_id = "your-github-client-id"
-auth.social.providers.github.client_secret = "your-github-client-secret"
+auth.features.social.providers.github.enabled = true
+auth.features.social.providers.github.client_id = "your-github-client-id"
+auth.features.social.providers.github.client_secret = "your-github-client-secret"
 ```
 
 ---
